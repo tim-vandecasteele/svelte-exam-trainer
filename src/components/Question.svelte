@@ -10,6 +10,7 @@
 	export let selectedAnswer: undefined | number;
 
 	let popupAttachment = false;
+	let showExplanation = false;
 
 	function selectAnswer(i: number) {
 		if (selectedAnswer !== undefined && !canReselect) {
@@ -17,6 +18,11 @@
 		}
 		selectedAnswer = i;
 		dispatch('answer', i);
+	}
+
+	// Reset explanation visibility when question changes
+	$: if (question) {
+		showExplanation = false;
 	}
 </script>
 
@@ -36,6 +42,22 @@
 				</li>
 			{/each}
 		</ul>
+
+		{#if selectedAnswer !== undefined && question.explanation}
+			<div class="explanation-section">
+				<button
+					class="btn btn-sm btn-outline"
+					on:click={() => (showExplanation = !showExplanation)}
+				>
+					{showExplanation ? 'Hide Explanation' : 'Show Explanation'}
+				</button>
+				{#if showExplanation}
+					<div class="explanation">
+						{@html question.explanation}
+					</div>
+				{/if}
+			</div>
+		{/if}
 	</div>
 	{#if question.attachment}
 		<div class="attachment">
@@ -87,5 +109,13 @@
 
 	li.incorrect {
 		@apply bg-red-500;
+	}
+
+	.explanation-section {
+		@apply mt-6;
+	}
+
+	.explanation {
+		@apply mt-4 p-4 bg-blue-100 dark:bg-blue-900 rounded-lg text-sm leading-relaxed dark:text-white;
 	}
 </style>

@@ -14,17 +14,22 @@ export class MultipleChoiceQuestion {
 	// An optional attachment to the question
 	public attachment?: string | undefined;
 
+	// An optional explanation for the correct answer
+	public explanation?: string | undefined;
+
 	constructor(
 		topic: string,
 		text: string,
 		options: string[],
 		correctAnswer: number,
-		attachment?: string
+		attachment?: string,
+		explanation?: string
 	) {
 		this.topic = topic;
 		this.text = text;
 		this.options = options;
 		this.correctAnswer = correctAnswer;
 		this.attachment = attachment;
+		this.explanation = explanation;
 	}
 }
